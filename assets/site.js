@@ -1,103 +1,154 @@
-/* CYVORIQ Shared Navigation, Video Slots & Contact Handler */
+// CYVORIQ Solutions — Interactive Navigation, Verification & Form Handler v4
 (function () {
-  const toggle = document.getElementById("nav-toggle");
-  const nav = document.getElementById("nav-links");
-  if (toggle && nav) {
-    toggle.addEventListener("click", () => {
-      const open = nav.classList.toggle("open");
-      toggle.setAttribute("aria-expanded", String(open));
+  // 1. Desktop Products Dropdown (click + Escape + outside click)
+  const dropWrap = document.querySelector('.nav-dropdown');
+  const dropBtn = document.querySelector('.nav-drop-btn');
+  if (dropWrap && dropBtn) {
+    dropBtn.addEventListener('click', function (e) {
+      e.preventDefault();
+      const open = dropWrap.classList.toggle('open');
+      dropBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    document.addEventListener('click', function (e) {
+      if (!dropWrap.contains(e.target)) {
+        dropWrap.classList.remove('open');
+        dropBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        dropWrap.classList.remove('open');
+        dropBtn.setAttribute('aria-expanded', 'false');
+      }
     });
   }
 
-  // Graceful fallback for optional product video slots if MP4 not uploaded yet
-  document.querySelectorAll("video[data-fallback-id]").forEach((vid) => {
-    vid.addEventListener("error", () => {
-      const note = document.getElementById(vid.getAttribute("data-fallback-id"));
-      if (note) note.style.display = "block";
-    }, true);
-  });
+  // 2. Mobile Navigation Drawer & Products Accordion
+  const menuBtn = document.getElementById('menuToggle');
+  const drawer = document.getElementById('mobileDrawer');
+  if (menuBtn && drawer) {
+    menuBtn.addEventListener('click', function () {
+      const open = drawer.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  }
+  const mobAccBtn = document.getElementById('mobileProductsBtn');
+  const mobSub = document.getElementById('mobileProductsSub');
+  if (mobAccBtn && mobSub) {
+    mobAccBtn.addEventListener('click', function () {
+      const open = mobSub.classList.toggle('open');
+      mobAccBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  }
 
-  // Contact form handler (Web3Forms with automatic mailto fallback)
-  const contactForm = document.getElementById("cyvoriq-contact-form");
-  if (contactForm) {
-    contactForm.addEventListener("submit", async (e) => {
+  // 3. Certificate Sample Verification Mode (verify-certificate.html)
+  const certForm = document.getElementById('verifyCertForm');
+  const certInput = document.getElementById('certIdInput');
+  const certOut = document.getElementById('certResultBox');
+  const SAMPLE_CERTS = {
+    'CYV-2026-DEMO-001': {
+      id: 'CYV-2026-DEMO-001',
+      product: 'CYVRA Windows (Controlled Enterprise Release)',
+      assetId: 'AST-BLR-2026-0419 (Enterprise Laptop · 512 GB NVMe SSD)',
+      serial: 'SN-DEMO-88412-IND',
+      standard: 'NIST SP 800-88 (Rev. 1 & Rev. 2 aligned) · Purge/Clear',
+      timestamp: '2026-12-18T10:02:48Z',
+      status: 'PASS — VERIFIED (0 RESIDUAL SECTORS)',
+      hash: 'a9e4c17f5b2d8063e1a7c4f9b2d8e503c7a1f4b6d9e2c5a8f1b4d7e0c3a6f921',
+      signature: 'RSA-2048 + SHA-256 Tamper-Evident Evidence Seal'
+    },
+    'CYV-SAMPLE-2026-001': {
+      id: 'CYV-SAMPLE-2026-001',
+      product: 'CYVRA Android (Enterprise Pilot)',
+      assetId: 'MOB-DEL-2026-0112 (Enterprise Android Handset · Slot 04/50)',
+      serial: 'IMEI-DEMO-358910-IND',
+      standard: 'NIST SP 800-88 (Rev. 1 & Rev. 2 aligned) · Zero-Bypass Evidence',
+      timestamp: '2026-12-19T14:26:11Z',
+      status: 'PASS — 7 EVIDENCE DOMAINS VERIFIED',
+      hash: '7c2e94b1d8f3a605e2c9b4a1f8d3e710b5a2c8d4f9e1a3b7c6d0e2f4a8b1c3d5',
+      signature: 'SHA-256 Paired PDF Evidence Package'
+    }
+  };
+
+  function renderSampleCert(rawVal) {
+    if (!certOut) return;
+    const key = (rawVal || '').trim().toUpperCase();
+    const rec = SAMPLE_CERTS[key];
+    certOut.classList.add('show');
+    if (rec) {
+      certOut.classList.remove('error');
+      certOut.innerHTML =
+        '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;">' +
+        '<strong style="color:#166534;font-size:1.08rem;">✓ Sample Certificate Verified</strong>' +
+        '<span class="badge badge-green" style="margin:0;">Read-Only Sample Output</span></div>' +
+        '<div class="table-wrap"><table><tbody>' +
+        '<tr><th style="width:34%;">Certificate ID</th><td class="mono">' + rec.id + '</td></tr>' +
+        '<tr><th>Platform</th><td>' + rec.product + '</td></tr>' +
+        '<tr><th>Asset ID</th><td>' + rec.assetId + '</td></tr>' +
+        '<tr><th>Serial / Identifier</th><td class="mono">' + rec.serial + '</td></tr>' +
+        '<tr><th>Sanitization Standard</th><td>' + rec.standard + '</td></tr>' +
+        '<tr><th>Verification Timestamp</th><td class="mono">' + rec.timestamp + '</td></tr>' +
+        '<tr><th>Pass Status</th><td><strong style="color:#166534;">' + rec.status + '</strong></td></tr>' +
+        '<tr><th>Cryptographic Seal</th><td>' + rec.signature + '</td></tr>' +
+        '<tr><th>SHA-256 Signature Hash</th><td class="mono">' + rec.hash + '</td></tr>' +
+        '</tbody></table></div>' +
+        '<div class="btn-row"><a class="btn btn-primary" href="assets/CYVORIQ_Sample_Report_ADS_Pack.pdf" target="_blank" rel="noopener">Download Sample Report A / D / S Pack (PDF)</a></div>';
+    } else {
+      certOut.classList.add('error');
+      certOut.innerHTML =
+        '<strong style="color:#991b1b;">Certificate ID not found in Sample Verification Mode.</strong>' +
+        '<p style="margin:8px 0 0;">Try sample ID <code>CYV-2026-DEMO-001</code> (CYVRA Windows) or <code>CYV-SAMPLE-2026-001</code> (CYVRA Android). For production audit verification, email <a href="mailto:hello@cyvoriq.com">hello@cyvoriq.com</a>.</p>';
+    }
+  }
+
+  if (certForm && certInput) {
+    certForm.addEventListener('submit', function (e) {
       e.preventDefault();
-      const status = document.getElementById("form-status");
-      const btn = contactForm.querySelector('button[type="submit"]');
-      const fd = new FormData(contactForm);
-      const key = (window.CYVORIQ_WEB3FORMS_KEY || "").trim();
+      renderSampleCert(certInput.value);
+    });
+    document.querySelectorAll('[data-sample-id]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        certInput.value = btn.getAttribute('data-sample-id');
+        renderSampleCert(certInput.value);
+      });
+    });
+  }
 
+  // 4. Zero-Database Contact Form (Web3Forms with Mailto Fallback)
+  const contactForm = document.getElementById('cyvoriqContactForm');
+  const contactStatus = document.getElementById('contactFormStatus');
+  if (contactForm && contactStatus) {
+    contactForm.addEventListener('submit', async function (e) {
+      e.preventDefault();
+      const key = (window.CYVORIQ_WEB3FORMS_KEY || '').trim();
+      const fd = new FormData(contactForm);
       if (!key) {
-        const subject = encodeURIComponent("CYVORIQ Inquiry: " + (fd.get("interest") || "Enterprise Consultation"));
+        const subject = encodeURIComponent('[CYVORIQ Inquiry] ' + (fd.get('topic') || 'Enterprise Inquiry'));
         const body = encodeURIComponent(
-          "Name: " + (fd.get("name") || "") + "\n" +
-          "Organization: " + (fd.get("company") || "") + "\n" +
-          "Email: " + (fd.get("email") || "") + "\n" +
-          "Phone: " + (fd.get("phone") || "") + "\n" +
-          "Interest: " + (fd.get("interest") || "") + "\n\n" +
-          "Message:\n" + (fd.get("message") || "")
+          'Name: ' + (fd.get('name') || '') + '\n' +
+          'Organization: ' + (fd.get('organization') || '') + '\n' +
+          'Email: ' + (fd.get('email') || '') + '\n' +
+          'Phone: ' + (fd.get('phone') || '') + '\n' +
+          'Product Interest: ' + (fd.get('topic') || '') + '\n\n' +
+          (fd.get('message') || '')
         );
-        status.style.color = "#0f4c81";
-        status.textContent = "Opening your email client to send this inquiry directly to hello@cyvoriq.com...";
-        window.location.href = "mailto:hello@cyvoriq.com?subject=" + subject + "&body=" + body;
+        window.location.href = 'mailto:hello@cyvoriq.com?subject=' + subject + '&body=' + body;
+        contactStatus.innerHTML = '<div class="notice-bar"><strong>Opening your email client to send directly to hello@cyvoriq.com.</strong> You can also call +91 8777802431.</div>';
         return;
       }
-
-      btn.disabled = true;
-      status.style.color = "#334155";
-      status.textContent = "Submitting your request...";
-      fd.append("access_key", key);
-      fd.append("subject", "CYVORIQ Website Inquiry — " + (fd.get("company") || fd.get("name") || "New Lead"));
-
+      fd.append('access_key', key);
+      contactStatus.innerHTML = '<div class="notice-bar">Sending your inquiry securely…</div>';
       try {
-        const res = await fetch("https://api.web3forms.com/submit", { method: "POST", body: fd });
+        const res = await fetch('https://api.web3forms.com/submit', { method: 'POST', body: fd });
         const data = await res.json();
         if (data.success) {
-          status.style.color = "#15803d";
-          status.textContent = "Thank you. Your inquiry has been received—our technical team will respond within one business day.";
           contactForm.reset();
+          contactStatus.innerHTML = '<div class="notice-bar" style="border-color:#86efac;background:#f0fdf4;color:#166534;"><strong>Thank you.</strong> Your inquiry has been routed to hello@cyvoriq.com. Our team responds within one business day.</div>';
         } else {
-          throw new Error(data.message || "Submission failed");
+          throw new Error(data.message || 'Submission failed');
         }
       } catch (err) {
-        status.style.color = "#b91c1c";
-        status.textContent = "We could not submit the form automatically. Please email hello@cyvoriq.com or call +91 8777802431.";
-      } finally {
-        btn.disabled = false;
-      }
-    });
-  }
-
-  // Static sample certificate preview on verify-certificate.html
-  const verifyForm = document.getElementById("verify-form");
-  if (verifyForm) {
-    verifyForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const id = (document.getElementById("certId").value || "").trim().toUpperCase();
-      const box = document.getElementById("verifyResult");
-      if (!id) return;
-      if (id === "CYV-2026-DEMO-001" || id === "CYV-SAMPLE-2026-001") {
-        box.innerHTML = `
-          <div class="card" style="border-left:4px solid #15803d;margin-top:18px;">
-            <span class="badge" style="background:#dcfce7;color:#166534;">Sample Verified Record</span>
-            <h3 style="margin-bottom:8px;">Certificate ID: ${id}</h3>
-            <p><strong>Document Type:</strong> Report S — Sanitization &amp; Verification Record (Demo Sample)</p>
-            <p><strong>Asset / Serial:</strong> DEMO-NB-00412 · SN: PF3X9DEMO001 (Windows Endpoint)</p><p><strong>Status &amp; Timestamp:</strong> PASS (0 Unreadable Sectors) · 2026-12-21 10:04 IST</p>
-            <p><strong>Standard Applied:</strong> NIST SP 800-88 (Rev. 1 & Rev. 2 aligned) (Purge) · Verified Post-Sanitization Read</p>
-            <p class="mono" style="font-size:12px;word-break:break-all;"><strong>SHA-256 Digest:</strong> 9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08</p>
-            <p style="margin-bottom:0;font-size:13px;color:#475569;">This is an illustrative demonstration record showing the structure of a CYVRA Report S verification payload.</p>
-          </div>`;
-      } else {
-        const mailHref = "mailto:hello@cyvoriq.com?subject=" + encodeURIComponent("Certificate Verification Request: " + id) +
-          "&body=" + encodeURIComponent("Please confirm authenticity for CYVORIQ Certificate ID: " + id + "\nOrganization: ");
-        box.innerHTML = `
-          <div class="card" style="border-left:4px solid #dd4f0b;margin-top:18px;">
-            <span class="badge badge-orange">Direct Auditor Verification</span>
-            <h3 style="margin-bottom:8px;">Manual Registry Confirmation Required</h3>
-            <p>To protect client asset confidentiality, live customer certificates are verified through direct hash-and-signature confirmation rather than an open public directory.</p>
-            <p style="margin-bottom:14px;">Submit Certificate ID <strong class="mono">${id.replace(/[<>&"]/g, "")}</strong> along with the SHA-256 hash printed on your Report S PDF for official confirmation.</p>
-            <a class="btn btn-primary" href="${mailHref}">Request Auditor Confirmation via Email</a>
-          </div>`;
+        contactStatus.innerHTML = '<div class="notice-bar" style="border-color:#fca5a5;background:#fef2f2;color:#991b1b;">Direct form submission is temporarily unavailable. Please email <a href="mailto:hello@cyvoriq.com">hello@cyvoriq.com</a> or call +91 8777802431.</div>';
       }
     });
   }

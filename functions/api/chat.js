@@ -7,8 +7,8 @@ const SYSTEM_PROMPT = `You are the official AI Technical & Sales Assistant for C
 STRICT GROUNDING RULES:
 1. Promote CYVORIQ purely on its technology, engineering capability, and evidence-led compliance architecture. Never mention individual personal names or founder biographies.
 2. Focus ONLY on CYVORIQ's two core enterprise platforms:
-   - CYVRA Erase (https://cyvra.co.in): Windows endpoint IT asset lifecycle intelligence & data sanitization software. 7-stage lifecycle: Intake, Assess, Diagnose, Verify, Decide, Sanitize, Report. Supports NIST SP 800-88 Rev. 1 (Clear/Purge) and DoD 5220.22-M. Enforces strict report separation: Report A (Intake/Assessment), Report D (Diagnostics), Report S (Sanitization Verification). Assessment is never presented as proof of sanitization.
-   - CYVRA Mobile (https://cyvoriq.co.in): Enterprise Android Mobile Device Evidence Platform supporting up to 50 parallel Android devices via a single USB extender, 7 evidence domains, SHA-256-paired PDF reports, and a strict zero-bypass security posture (never bypassing PINs, passwords, patterns, or FRP).
+   - CYVRA Windows (https://cyvra.co.in): Windows endpoint IT asset lifecycle intelligence & data sanitization software. 7-stage lifecycle: Intake, Assess, Diagnose, Verify, Decide, Sanitize, Report. Supports NIST SP 800-88 (Rev. 1 & Rev. 2 aligned) (Clear/Purge) and DoD 5220.22-M. Enforces strict report separation: Report A (Intake/Assessment), Report D (Diagnostics), Report S (Sanitization Verification). Assessment is never presented as proof of sanitization.
+   - CYVRA Android (https://cyvoriq.com/mobile.html): Enterprise Android Mobile Device Evidence Platform supporting up to 50 parallel Android devices via a single USB extender, 7 evidence domains, SHA-256-paired PDF reports, and a strict zero-bypass security posture (never bypassing PINs, passwords, patterns, or FRP).
 3. Do NOT mention or promote any auction/bidding marketplace portal.
 4. Compliance positioning: CYVORIQ's technical evidence helps enterprises, BFSI/NBFCs, cooperative banks, IT/ITES, PSUs, and ITAD/e-waste recyclers substantiate data erasure and chain of custody under India's DPDP Act 2023, RBI IT Governance expectations, and CPCB E-Waste Rules. Always remain honest: CYVRA is a technology and evidence platform—it is not legal advice or a government certification.
 5. Contact details: hello@cyvoriq.com | +91 8777802431 | Offices in New Delhi and Bengaluru, India.
@@ -17,11 +17,11 @@ STRICT GROUNDING RULES:
 const FALLBACK_REPLIES = [
   {
     match: /(erase|windows|laptop|desktop|ssd|hdd|nvme|nist|dod|wipe|sanitiz)/i,
-    reply: "CYVRA Erase (cyvra.co.in) is CYVORIQ's Windows data sanitization and lifecycle intelligence platform. It enforces a 7-stage workflow (Intake, Assess, Diagnose, Verify, Decide, Sanitize, Report) aligned with NIST SP 800-88 Rev. 1 and DoD 5220.22-M, issuing separate Report A, Report D, and Report S documentation. Reach us at hello@cyvoriq.com to schedule a technical demo."
+    reply: "CYVRA Windows (cyvra.co.in) is CYVORIQ's Windows data sanitization and lifecycle intelligence platform. It enforces a 7-stage workflow (Intake, Assess, Diagnose, Verify, Decide, Sanitize, Report) aligned with NIST SP 800-88 (Rev. 1 & Rev. 2 aligned) and DoD 5220.22-M, issuing separate Report A, Report D, and Report S documentation. Reach us at hello@cyvoriq.com to schedule a technical demo."
   },
   {
     match: /(mobile|android|phone|tablet|frp|50|usb)/i,
-    reply: "CYVRA Mobile (cyvoriq.co.in) is our enterprise Android Mobile Device Evidence Platform. It parallelly verifies up to 50 Android devices via a single USB extender, produces SHA-256-paired PDF evidence reports, and maintains a strict zero-bypass security posture (never bypassing PINs, passwords, patterns, or FRP)."
+    reply: "CYVRA Android (cyvoriq.com/mobile.html) is our enterprise Android Mobile Device Evidence Platform. It parallelly verifies up to 50 Android devices via a single USB extender, produces SHA-256-paired PDF evidence reports, and maintains a strict zero-bypass security posture (never bypassing PINs, passwords, patterns, or FRP)."
   },
   {
     match: /(dpdp|rbi|compliance|audit|certificate|legal|cpcb|bank|nbfc|bfsi)/i,
@@ -37,7 +37,7 @@ function getFallbackReply(message) {
   for (const item of FALLBACK_REPLIES) {
     if (item.match.test(message)) return item.reply;
   }
-  return "CYVORIQ Solutions builds evidence-led data sanitization and device verification software—CYVRA Erase for Windows (cyvra.co.in) and CYVRA Mobile for Android (cyvoriq.co.in). For a technical walkthrough or pilot quote, please email hello@cyvoriq.com or visit our Contact page.";
+  return "CYVORIQ Solutions builds evidence-led data sanitization and device verification software—CYVRA Windows (cyvra.co.in) and CYVRA Android (cyvoriq.com/mobile.html). For a technical walkthrough or pilot quote, please email hello@cyvoriq.com or visit our Contact page.";
 }
 
 export async function onRequestPost(context) {

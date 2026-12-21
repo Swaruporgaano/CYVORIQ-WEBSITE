@@ -35,16 +35,16 @@
       <div class="cyv-chat-hdr">
         <div>
           <h4>CYVORIQ Technical Assistant</h4>
-          <small>CYVRA Erase · CYVRA Mobile · Compliance</small>
+          <small>CYVRA Windows · CYVRA Android · Compliance</small>
         </div>
         <button class="cyv-chat-close" id="cyv-chat-close" aria-label="Close chat">&times;</button>
       </div>
       <div class="cyv-chat-msgs" id="cyv-chat-msgs">
-        <div class="cyv-msg bot">Hello! Ask me about CYVRA Erase (Windows), CYVRA Mobile (Android), DPDP/RBI evidence reports, or how to request a pilot demo.</div>
+        <div class="cyv-msg bot">Hello! Ask me about CYVRA Windows (Windows), CYVRA Android (Android), DPDP/RBI evidence reports, or how to request a pilot demo.</div>
       </div>
       <div class="cyv-quick" id="cyv-quick">
-        <button type="button" data-q="What is CYVRA Erase?">CYVRA Erase</button>
-        <button type="button" data-q="How does CYVRA Mobile work?">CYVRA Mobile</button>
+        <button type="button" data-q="What is CYVRA Windows?">CYVRA Windows</button>
+        <button type="button" data-q="How does CYVRA Android work?">CYVRA Android</button>
         <button type="button" data-q="How does CYVORIQ support DPDP and RBI compliance?">DPDP &amp; RBI</button>
         <button type="button" data-q="How do I request a pilot demo?">Request Demo</button>
       </div>

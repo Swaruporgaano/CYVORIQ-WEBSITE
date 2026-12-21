@@ -76,14 +76,14 @@
       const id = (document.getElementById("certId").value || "").trim().toUpperCase();
       const box = document.getElementById("verifyResult");
       if (!id) return;
-      if (id === "CYV-SAMPLE-2026-001") {
+      if (id === "CYV-2026-DEMO-001" || id === "CYV-SAMPLE-2026-001") {
         box.innerHTML = `
           <div class="card" style="border-left:4px solid #15803d;margin-top:18px;">
             <span class="badge" style="background:#dcfce7;color:#166534;">Sample Verified Record</span>
-            <h3 style="margin-bottom:8px;">Certificate ID: CYV-SAMPLE-2026-001</h3>
+            <h3 style="margin-bottom:8px;">Certificate ID: ${id}</h3>
             <p><strong>Document Type:</strong> Report S — Sanitization &amp; Verification Record (Demo Sample)</p>
-            <p><strong>Platform:</strong> CYVRA Erase (Windows Endpoint)</p>
-            <p><strong>Standard Applied:</strong> NIST SP 800-88 Rev. 1 (Purge) · Verified Post-Sanitization Read</p>
+            <p><strong>Asset / Serial:</strong> DEMO-NB-00412 · SN: PF3X9DEMO001 (Windows Endpoint)</p><p><strong>Status &amp; Timestamp:</strong> PASS (0 Unreadable Sectors) · 2026-12-21 10:04 IST</p>
+            <p><strong>Standard Applied:</strong> NIST SP 800-88 (Rev. 1 & Rev. 2 aligned) (Purge) · Verified Post-Sanitization Read</p>
             <p class="mono" style="font-size:12px;word-break:break-all;"><strong>SHA-256 Digest:</strong> 9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08</p>
             <p style="margin-bottom:0;font-size:13px;color:#475569;">This is an illustrative demonstration record showing the structure of a CYVRA Report S verification payload.</p>
           </div>`;

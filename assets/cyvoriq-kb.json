@@ -1,0 +1,43 @@
+{
+  "company": {
+    "name": "CYVORIQ Solutions Pvt. Ltd.",
+    "tagline": "Evidence-Led Data Sanitization & IT Asset Lifecycle Intelligence",
+    "website": "https://cyvoriq.com",
+    "email": "hello@cyvoriq.com",
+    "phone": "+91 8777802431",
+    "registered_office": "F-15/B, First Floor, Shree Phool Chand Complex, Hari Nagar Extension, Badarpur, New Delhi - 110044, India",
+    "corporate_office": "Pride Sunrise Phase 2, Block A Flat 314, 3rd Floor, Bukkasagara Village, off Bannerghatta - Jigani Road, Bengaluru, Karnataka - 560083, India"
+  },
+  "products": [
+    {
+      "name": "CYVRA Erase",
+      "url": "https://cyvra.co.in",
+      "platform": "Windows Endpoints (Laptops, Desktops, HDDs, SATA SSDs, NVMe, SEDs)",
+      "summary": "Evidence-led Windows IT asset lifecycle and data sanitization software enforcing a 7-stage workflow (Intake, Assess, Diagnose, Verify, Decide, Sanitize, Report) aligned with NIST SP 800-88 Rev. 1 (Clear/Purge) and DoD 5220.22-M, with strict separation of Report A (Intake/Assessment), Report D (Diagnostics), and Report S (Sanitization Verification)."
+    },
+    {
+      "name": "CYVRA Mobile",
+      "url": "https://cyvoriq.co.in",
+      "platform": "Enterprise Android Devices",
+      "summary": "Enterprise Mobile Device Evidence Platform capable of parallelly scanning up to 50 Android devices through a single USB extender across 7 evidence domains, generating SHA-256-paired PDF evidence reports under a strict zero-bypass security posture (never bypassing PINs, passwords, patterns, or FRP)."
+    }
+  ],
+  "quick_faqs": [
+    {
+      "q": "What is CYVRA Erase?",
+      "a": "CYVRA Erase (cyvra.co.in) is CYVORIQ's Windows data sanitization and IT asset lifecycle intelligence software. It follows a 7-stage evidence workflow\u2014Intake, Assess, Diagnose, Verify, Decide, Sanitize, and Report\u2014aligned with NIST SP 800-88 Rev. 1 and DoD 5220.22-M, issuing cryptographically verifiable Report A, Report D, and Report S documentation."
+    },
+    {
+      "q": "How does CYVRA Mobile work?",
+      "a": "CYVRA Mobile (cyvoriq.co.in) is an enterprise Android device evidence platform designed for high-volume verification. It supports parallel scanning of up to 50 Android devices via a single USB extender, generates SHA-256-paired evidence reports, and maintains a strict zero-bypass posture\u2014never bypassing device PINs, passwords, patterns, or FRP locks."
+    },
+    {
+      "q": "How does CYVORIQ support DPDP Act & RBI compliance?",
+      "a": "CYVORIQ generates tamper-evident, per-device technical evidence (Report A, Report D, and Report S) that helps BFSI institutions, NBFCs, cooperative banks, enterprises, and ITAD partners document erasure and chain of custody for India's DPDP Act 2023, RBI IT governance reviews, and CPCB E-Waste Rules. Note: CYVRA is a technology and evidence platform and does not constitute legal advice or government certification."
+    },
+    {
+      "q": "How do I request a demo or licensing quote?",
+      "a": "You can request a technical walkthrough or pilot license on our Contact page (contact.html), email hello@cyvoriq.com, or call +91 8777802431. We support both software licensing and structured enterprise pilot deployments."
+    }
+  ]
+}

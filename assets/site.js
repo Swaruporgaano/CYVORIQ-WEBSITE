@@ -1,4 +1,4 @@
-/* CYVORIQ Shared Navigation & Contact Form Handler */
+/* CYVORIQ Shared Navigation, Video Slots & Contact Handler */
 (function () {
   const toggle = document.getElementById("nav-toggle");
   const nav = document.getElementById("nav-links");
@@ -8,6 +8,14 @@
       toggle.setAttribute("aria-expanded", String(open));
     });
   }
+
+  // Graceful fallback for optional product video slots if MP4 not uploaded yet
+  document.querySelectorAll("video[data-fallback-id]").forEach((vid) => {
+    vid.addEventListener("error", () => {
+      const note = document.getElementById(vid.getAttribute("data-fallback-id"));
+      if (note) note.style.display = "block";
+    }, true);
+  });
 
   // Contact form handler (Web3Forms with automatic mailto fallback)
   const contactForm = document.getElementById("cyvoriq-contact-form");
@@ -83,8 +91,8 @@
         const mailHref = "mailto:hello@cyvoriq.com?subject=" + encodeURIComponent("Certificate Verification Request: " + id) +
           "&body=" + encodeURIComponent("Please confirm authenticity for CYVORIQ Certificate ID: " + id + "\nOrganization: ");
         box.innerHTML = `
-          <div class="card" style="border-left:4px solid #0f4c81;margin-top:18px;">
-            <span class="badge">Direct Auditor Verification</span>
+          <div class="card" style="border-left:4px solid #dd4f0b;margin-top:18px;">
+            <span class="badge badge-orange">Direct Auditor Verification</span>
             <h3 style="margin-bottom:8px;">Manual Registry Confirmation Required</h3>
             <p>To protect client asset confidentiality, live customer certificates are verified through direct hash-and-signature confirmation rather than an open public directory.</p>
             <p style="margin-bottom:14px;">Submit Certificate ID <strong class="mono">${id.replace(/[<>&"]/g, "")}</strong> along with the SHA-256 hash printed on your Report S PDF for official confirmation.</p>
